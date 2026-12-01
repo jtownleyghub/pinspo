@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Acme, hero mockup</title>
+<!-- Built from Pinspo picks #9, #13 and #24 (pinspo-demo, sheet-1). Structure only: no pin images, photos, logos or copy reused. -->
+<link rel="stylesheet" href="acme-brand.css">
+<style>
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ width:1440px; height:900px; overflow:hidden; }
+body{ background:var(--acme-paper); color:var(--acme-ink); font-family:var(--font-ui); position:relative; }
+
+/* nav */
+.nav{ position:absolute; left:64px; right:64px; top:30px; display:flex; align-items:center; justify-content:space-between; z-index:5; }
+.nav .links{ display:flex; gap:40px; font:500 16px/1 var(--font-ui); color:var(--acme-soft); }
+.nav .right{ display:flex; align-items:center; gap:28px; font:500 16px/1 var(--font-ui); }
+.nav .acme-btn{ height:46px; padding:0 8px 0 22px; font-size:15px; }
+.nav .acme-btn .arw{ width:32px; height:32px; font-size:15px; }
+
+/* wordmark (from #24) */
+.mark{ position:absolute; left:50px; top:80px; font:400 392px/.8 var(--font-display); letter-spacing:-0.035em; color:var(--acme-ink); }
+.index{ position:absolute; right:64px; top:150px; width:230px; font:600 13px/1.9 var(--font-ui); letter-spacing:var(--kicker-track); color:var(--acme-soft); text-transform:uppercase; }
+.index .n{ display:flex; align-items:center; gap:14px; color:var(--acme-ink); margin-bottom:10px; }
+.index .n i{ display:block; width:90px; height:1px; background:var(--acme-ink); opacity:.5; }
+.index p{ margin-top:18px; text-transform:none; letter-spacing:0; font:400 15px/1.5 var(--font-ui); color:var(--acme-soft); }
+
+/* copy (kicker, headline and button from #9) */
+.copy{ position:absolute; left:64px; top:430px; width:540px; }
+.copy h1{ font:400 82px/.98 var(--font-display); letter-spacing:-0.02em; margin:22px 0 24px; }
+.copy h1 em{ font-style:italic; color:var(--acme-moss); }
+.copy .lede{ font:400 19px/1.55 var(--font-ui); color:var(--acme-soft); max-width:520px; }
+.copy .ctas{ display:flex; align-items:center; gap:30px; margin-top:34px; }
+.pager{ position:absolute; left:64px; bottom:40px; display:flex; align-items:center; gap:16px; font:500 14px/1 var(--font-ui); color:var(--acme-soft); }
+.pager b{ color:var(--acme-ink); font-weight:600; }
+.pager i{ display:block; width:44px; height:1px; background:var(--acme-ink); }
+
+/* image panel, own illustration */
+.panel{ position:absolute; left:652px; top:378px; width:724px; height:470px; border-radius:var(--r-panel); overflow:hidden; background:var(--acme-mist); }
+.panel svg{ display:block; width:100%; height:100%; }
+
+/* floating cards (from #13) */
+.stat{ position:absolute; left:1112px; top:332px; width:264px; padding:22px 24px 20px; border-radius:var(--r-card);
+  background:var(--acme-ink); color:var(--acme-paper); box-shadow:var(--shadow-float); z-index:4; }
+.stat small{ display:block; font:500 14px/1 var(--font-ui); opacity:.7; }
+.stat strong{ display:block; font:400 58px/1 var(--font-display); margin:12px 0 8px; }
+.stat span{ font:400 14px/1.4 var(--font-ui); opacity:.75; }
+.note{ position:absolute; left:694px; top:612px; width:300px; padding:20px 22px; border-radius:var(--r-card);
+  background:var(--acme-paper); box-shadow:var(--shadow-float); z-index:4; }
+.note .h{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+.note .h span{ font:600 13px/1 var(--font-ui); letter-spacing:var(--kicker-track); color:var(--acme-moss); }
+.note .h b{ font:400 26px/1 var(--font-display); }
+.note li{ list-style:none; display:flex; align-items:center; gap:12px; font:400 15px/1 var(--font-ui); padding:9px 0; border-top:1px solid var(--acme-line); }
+.note li i{ width:16px; height:16px; border-radius:50%; border:1.5px solid var(--acme-moss); flex:none; }
+.note li.done i{ background:var(--acme-moss); }
+.note li.done{ color:var(--acme-soft); text-decoration:line-through; text-decoration-color:var(--acme-line); }
+/* glass link card (from #24) */
+.glass{ position:absolute; left:1150px; top:730px; width:200px; height:92px; padding:16px 18px; border-radius:var(--r-card);
+  background:rgba(244,240,232,.38); border:1px solid rgba(244,240,232,.6); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  display:flex; align-items:flex-end; justify-content:space-between; color:var(--acme-ink); z-index:4; }
+.glass span{ font:600 13px/1.35 var(--font-ui); letter-spacing:.14em; text-transform:uppercase; }
+.glass b{ width:40px; height:40px; border-radius:50%; background:var(--acme-paper); display:grid; place-items:center; font-weight:500; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="links"><span>Product</span><span>How it works</span><span>Pricing</span><span>Journal</span></div>
+    <div class="right"><span>Sign in</span><a class="acme-btn" href="#">Start free <span class="arw">&rarr;</span></a></div>
+  </nav>
+
+  <div class="mark">Acme</div>
+  <div class="index">
+    <div class="n">01 <i></i></div>
+    Plan<br>Focus<br>Rest
+    <p>One calm plan for every day of your week.</p>
+  </div>
+
+  <section class="copy">
+    <div class="acme-kicker">A calmer way to plan</div>
+    <h1>Your week, <em>without</em> the noise.</h1>
+    <p class="lede">Acme turns your tasks and meetings into one quiet plan for each day, and keeps everything else out of sight.</p>
+    <div class="ctas">
+      <a class="acme-btn" href="#">Start free <span class="arw">&rarr;</span></a>
+      <a class="acme-link" href="#">See how it works</a>
+    </div>
+  </section>
+  <div class="pager"><b>01</b><i></i>03</div>
+
+  <div class="panel" aria-hidden="true">
+    <svg viewBox="0 0 724 470" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#EFE2D2"/><stop offset=".6" stop-color="#E9E3D8"/><stop offset="1" stop-color="#DDE2D8"/>
+        </linearGradient>
+        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F6B57"/><stop offset="1" stop-color="#2F4235"/></linearGradient>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F0E8" stop-opacity="0"/><stop offset="1" stop-color="#F4F0E8" stop-opacity=".55"/></linearGradient>
+      </defs>
+      <rect width="724" height="470" fill="url(#sky)"/>
+      <circle cx="470" cy="150" r="78" fill="#C9714F" opacity=".92"/>
+      <path d="M0 250 C 90 214 160 236 240 204 C 320 172 380 214 460 196 C 560 174 640 200 724 178 L724 470 L0 470 Z" fill="#C7CEC1"/>
+      <path d="M0 300 C 110 262 190 300 300 262 C 400 228 470 286 560 258 C 630 236 680 250 724 240 L724 470 L0 470 Z" fill="#9DB09F"/>
+      <path d="M0 362 C 120 318 230 368 350 330 C 450 298 540 346 724 300 L724 470 L0 470 Z" fill="url(#h3)"/>
+      <rect y="200" width="724" height="270" fill="url(#haze)"/>
+    </svg>
+  </div>
+
+  <div class="stat"><small>Focus time today</small><strong>4h 20m</strong><span>2 meetings moved to keep it clear</span></div>
+  <div class="note">
+    <div class="h"><span>01 Today</span><b>Tue</b></div>
+    <ul>
+      <li class="done"><i></i>Reply to the design review</li>
+      <li><i></i>Draft the launch note</li>
+      <li><i></i>Walk at 4</li>
+    </ul>
+  </div>
+  <div class="glass"><span>See the<br>app</span><b>&rarr;</b></div>
+</body>
+</html>

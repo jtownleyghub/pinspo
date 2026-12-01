@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pinspo hero</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="common.css">
+<script>if (location.search.includes("dark")) document.documentElement.classList.add("dark");</script>
+<script src="tiles.js"></script>
+<style>
+  body { width: 1280px; height: 640px; overflow: hidden; }
+  .frame { position: relative; width: 1280px; height: 640px; overflow: hidden;
+    background:
+      radial-gradient(900px 500px at 88% 10%, var(--glow) 0%, transparent 60%),
+      var(--bg); }
+  .left { position: absolute; left: 72px; top: 0; bottom: 0; width: 450px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .eyebrow { font: 500 13px/1 var(--mono); color: var(--muted); letter-spacing: .02em; }
+  h1 { font: 700 104px/0.9 var(--display); letter-spacing: -0.045em; }
+  h1 em { color: var(--accent); font-style: normal; }
+  .tag { font: 400 23px/1.4 var(--text); color: var(--text-2); max-width: 430px; text-wrap: balance; }
+  .cmd { align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; height: 46px; padding: 0 18px; border-radius: 12px; background: var(--term); border: 1px solid var(--line); color: var(--term-fg); font: 400 15px/1 var(--mono); }
+  .cmd .pr { color: var(--term-ok); }
+  .cmd .q { color: var(--term-key); }
+  .meta { font: 500 13px/1 var(--text); color: var(--muted); }
+
+  .sheet { position: absolute; left: 556px; top: 118px; width: 452px; padding: 16px 16px 14px; transform: rotate(-2.2deg); }
+  .sheet .grid { gap: 9px 8px; }
+  .sheet .label { display: flex; justify-content: space-between; margin-top: 12px; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+
+  .mock { position: absolute; right: 52px; top: 52px; width: 392px; padding: 10px; transform: rotate(2deg); }
+  .mock img { display: block; width: 100%; border-radius: 9px; }
+  .mock .label { display: flex; align-items: center; gap: 6px; margin: 10px 2px 2px; font: 500 12px/1 var(--text); color: var(--muted); }
+
+  .note { position: absolute; left: 1028px; top: 366px; width: 212px; padding: 14px 14px 12px; }
+  .note .who { display: flex; align-items: center; gap: 7px; font: 600 12px/1 var(--text); }
+  .note .who i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .note ol { list-style: none; margin-top: 10px; display: grid; gap: 9px; }
+  .note li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: start; font: 400 11.5px/1.35 var(--text); color: var(--text-2); }
+  .note li .chip { height: 20px; padding: 0 7px; font-size: 11px; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="left">
+    <div class="eyebrow">open source CLI + Claude skill</div>
+    <h1>pinspo</h1>
+    <p class="tag">Pinterest references on one numbered sheet, so Claude can pick the best and build from them.</p>
+    <div class="cmd"><span class="pr">$</span><span>pinspo search <span class="q">"editorial landing page"</span></span></div>
+    <div class="meta">MIT licence &middot; Node 24+ &middot; works with Claude Code</div>
+  </div>
+
+  <div class="sheet card">
+    <div class="grid" id="sheet"></div>
+    <div class="label"><span>sheet-1.png</span><span>24 pins, numbered</span></div>
+  </div>
+
+  <div class="mock card">
+    <img src="acme.png" alt="">
+    <div class="label">Mockup built from <span class="chip" style="height:20px;font-size:11px;padding:0 7px">#9</span><span class="chip" style="height:20px;font-size:11px;padding:0 7px">#13</span><span class="chip" style="height:20px;font-size:11px;padding:0 7px">#24</span></div>
+  </div>
+
+  <div class="note card">
+    <div class="who"><i></i>Claude's shortlist</div>
+    <ol>
+      <li><span class="chip">#9</span><span>Paper ground, serif headline, one dark button</span></li>
+      <li><span class="chip">#13</span><span>Floating cards that show proof without clutter</span></li>
+      <li><span class="chip">#24</span><span>Giant wordmark across the top</span></li>
+    </ol>
+  </div>
+</div>
+<script>fillSheet(document.getElementById('sheet'), { picks: [9, 13, 24], mobbin: [6, 17] });</script>
+</body>
+</html>

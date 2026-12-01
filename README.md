@@ -1,16 +1,42 @@
-# pinspo
+<div align="center">
 
-A command line tool that collects Pinterest design references into numbered job folders and draws overview sheets of them.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
+  <img alt="pinspo: Pinterest references on one numbered sheet, so Claude can pick the best and build from them" src="docs/images/hero.png">
+</picture>
 
-## Why it exists
+## Every reference on one numbered sheet
 
-Finding good references for a design job is slow. pinspo does three things:
+[![Stars][stars-shield]][stars-url]
+[![Forks][forks-shield]][forks-url]
+[![Issues][issues-shield]][issues-url]
+[![License][license-shield]][license-url]
+[![Node][node-shield]][node-url]
+[![Claude skill][claude-shield]](#use-it-with-claude)
 
-- It finds references fast, from Pinterest searches, Pins and boards.
-- It puts them all on one numbered overview sheet, so you can see every option in one look.
-- It lets you hand the best ones to Claude, which can read the sheets and build from the numbers you pick.
+##### [Install](#install) · [How it works](#how-it-works) · [Use it with Claude](#use-it-with-claude) · [Report a bug](https://github.com/jtownleyghub/pinspo/issues/new)
 
-You can also file references you found elsewhere, such as on Mobbin, into the same folder.
+</div>
+
+pinspo is a command line tool that collects Pinterest design references into a numbered job folder and draws overview sheets of them, so you, or Claude, can see every option in one look and build from the best.
+
+## Features
+
+* **One search, thirty references.** `pinspo search` saves the pins for a search, a Pin or a board into one job folder, with full-size images and every link in `refs.json`.
+* **Everything in one look.** Each run draws numbered overview sheets, about 24 pins to a page, so comparing options takes one glance instead of an afternoon of tabs.
+* **Made for Claude.** The included skill has Claude read the sheets, shortlist by number with a reason for each, and build a mockup with your brand guide.
+* **Every reference credited.** Mockups come with a `sources.md` that links each pick back to its Pin and says what was borrowed.
+* **Mix in other sources.** File references from Mobbin or anywhere else with `pinspo add`. They're marked **M** on the sheets, Pinterest ones **P**.
+* **Careful with your account.** It uses your own sign-in, runs one collection at a time and stops at every human check. See [Pinterest and your account](#pinterest-and-your-account).
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-works-dark.png">
+  <img alt="How it works: 1 search, 2 numbered sheet, 3 Claude picks by number, 4 mockup built from the picks" src="docs/images/how-it-works.png">
+</picture>
+
+The sheet tiles in these images are drawn placeholders, not real Pins. Acme is a made-up brand.
 
 ## Requirements
 
@@ -106,3 +132,15 @@ Tests run against local fake Pinterest pages and never touch the real site. Test
 ## License
 
 MIT. See LICENSE.
+
+[stars-shield]: https://img.shields.io/github/stars/jtownleyghub/pinspo?style=for-the-badge
+[stars-url]: https://github.com/jtownleyghub/pinspo/stargazers
+[forks-shield]: https://img.shields.io/github/forks/jtownleyghub/pinspo?style=for-the-badge
+[forks-url]: https://github.com/jtownleyghub/pinspo/network/members
+[issues-shield]: https://img.shields.io/github/issues/jtownleyghub/pinspo?style=for-the-badge
+[issues-url]: https://github.com/jtownleyghub/pinspo/issues
+[license-shield]: https://img.shields.io/github/license/jtownleyghub/pinspo?style=for-the-badge
+[license-url]: https://github.com/jtownleyghub/pinspo/blob/main/LICENSE
+[node-shield]: https://img.shields.io/badge/node-24%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
+[node-url]: https://nodejs.org
+[claude-shield]: https://img.shields.io/badge/Claude_skill-included-D97757?style=for-the-badge&logo=claude&logoColor=white

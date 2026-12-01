@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pinspo how it works</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="common.css">
+<script>if (location.search.includes("dark")) document.documentElement.classList.add("dark");</script>
+<script src="tiles.js"></script>
+<style>
+  body { width: 1280px; height: 524px; overflow: hidden; }
+  .frame { width: 1280px; height: 524px; padding: 44px 56px; display: flex; flex-direction: column; gap: 26px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; }
+  h2 { font: 600 30px/1 var(--display); letter-spacing: -0.02em; }
+  header p { font: 400 15px/1 var(--text); color: var(--muted); }
+  .steps { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; align-items: stretch; flex: 1; }
+  .arrow { display: flex; align-items: center; justify-content: center; color: #A4ADBA; font: 500 22px/1 var(--text); padding-bottom: 96px; }
+  .step { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .visual { height: 270px; padding: 14px; display: flex; flex-direction: column; overflow: hidden; }
+  .n { display: flex; align-items: center; gap: 10px; font: 600 17px/1 var(--display); }
+  .n span { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--on-ink); align-items: center; justify-content: center; font: 600 13px/1 var(--text); }
+  .cap { font: 400 14px/1.45 var(--text); color: var(--text-2); max-width: 262px; }
+
+  .term { background: var(--term); border-color: #1E232D; color: var(--term-fg); font: 400 11.5px/1.65 var(--mono); }
+  .term .dots { display: flex; gap: 6px; margin-bottom: 12px; }
+  .term .dots i { width: 9px; height: 9px; border-radius: 50%; background: #3A4150; }
+  .term .pr { color: var(--term-ok); }
+  .term .q { color: var(--term-key); }
+  .term .dim { color: var(--term-dim); }
+  .term .k { color: var(--term-key); }
+  .term .v { color: var(--term-ok); }
+
+  .mini .grid { gap: 6px 5px; }
+  .mini .tile .num { min-width: 14px; height: 14px; font-size: 8px; line-height: 14px; padding: 0 3px; left: -3px; top: -3px; }
+  .mini .tile .src { width: 10px; height: 10px; font-size: 6px; line-height: 8px; right: 2px; top: 2px; }
+  .mini .tile.pick { box-shadow: 0 0 0 2px var(--accent); }
+
+  .claude .who { display: flex; align-items: center; gap: 7px; font: 600 12.5px/1 var(--text); }
+  .claude .who i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .claude .said { margin-top: 12px; font: 400 12.5px/1.45 var(--text); color: var(--text-2); }
+  .claude ol { list-style: none; margin-top: 12px; display: grid; gap: 11px; }
+  .claude li { display: grid; grid-template-columns: 36px 1fr; gap: 6px; font: 400 12px/1.4 var(--text); color: var(--text-2); }
+  .claude li .chip { height: 21px; padding: 0 7px; font-size: 11px; justify-content: center; }
+
+  .build img { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+  .build .file { margin-top: 12px; padding: 10px 11px; border-radius: 9px; background: var(--file-bg); border: 1px solid var(--line); font: 400 11px/1.6 var(--mono); color: var(--text-2); }
+  .build .file b { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <h2>How it works</h2>
+    <p>One search, one sheet, then Claude does the rest.</p>
+  </header>
+
+  <div class="steps">
+    <div class="step">
+      <div class="visual card term">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div><span class="pr">$</span> pinspo search <span class="q">"editorial</span></div>
+        <div><span class="q">landing page"</span> --count 30</div>
+        <div class="dim" style="margin-top:8px">Collecting pins...</div>
+        <div style="margin-top:8px">{<span class="k">"status"</span>:<span class="v">"complete"</span>,</div>
+        <div>&nbsp;<span class="k">"collected"</span>:<span class="v">30</span>,</div>
+        <div>&nbsp;<span class="k">"sheets"</span>:[<span class="v">"sheet-1.png"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="v">"sheet-2.png"</span>]}</div>
+      </div>
+      <div class="n"><span>1</span>Search</div>
+      <p class="cap">Collect pins from a search, a Pin or a board into one job folder, with full images and links.</p>
+    </div>
+    <div class="arrow">&rarr;</div>
+
+    <div class="step">
+      <div class="visual card mini"><div class="grid" id="mini"></div></div>
+      <div class="n"><span>2</span>Sheet</div>
+      <p class="cap">Every pin lands on a numbered overview sheet, about 24 to a page, marked P for Pinterest or M for Mobbin.</p>
+    </div>
+    <div class="arrow">&rarr;</div>
+
+    <div class="step">
+      <div class="visual card claude">
+        <div class="who"><i></i>Claude</div>
+        <p class="said">Read sheet-1.png. My shortlist:</p>
+        <ol>
+          <li><span class="chip">#9</span><span>Paper ground, serif headline, one dark button</span></li>
+          <li><span class="chip">#13</span><span>Floating cards that show proof without clutter</span></li>
+          <li><span class="chip">#24</span><span>Giant wordmark across the top</span></li>
+        </ol>
+      </div>
+      <div class="n"><span>3</span>Pick</div>
+      <p class="cap">Claude reads the whole sheet in one look and shortlists by number, with a reason for each.</p>
+    </div>
+    <div class="arrow">&rarr;</div>
+
+    <div class="step">
+      <div class="visual card build">
+        <img src="acme.png" alt="">
+        <div class="file"><b>mockups/sources.md</b><br>#9, #13, #24: each linked to its Pin and what was borrowed</div>
+      </div>
+      <div class="n"><span>4</span>Build</div>
+      <p class="cap">It builds a mockup with your brand guide, and keeps every reference linked.</p>
+    </div>
+  </div>
+</div>
+<script>fillSheet(document.getElementById('mini'), { picks: [9, 13, 24], mobbin: [6, 17] });</script>
+</body>
+</html>

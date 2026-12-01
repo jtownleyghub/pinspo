@@ -1,0 +1,36 @@
+/* Acme brand guide, as tokens. Acme is a made-up brand for the Pinspo demo:
+   a calm planning app. The mockup (acme-hero.html) uses only these values. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root{
+  /* colour */
+  --acme-paper:#F4F0E8;   /* page ground */
+  --acme-mist:#E7E1D5;    /* panels, quiet fills */
+  --acme-ink:#1F2A24;     /* text and the primary button */
+  --acme-soft:#56605A;    /* body copy */
+  --acme-moss:#4F6B57;    /* kicker, accents */
+  --acme-sage:#9DB09F;    /* illustration mid tone */
+  --acme-clay:#C9714F;    /* the one warm accent, used once per view */
+  --acme-line:rgba(31,42,36,.14);
+
+  /* type */
+  --font-display:'Instrument Serif', Georgia, serif;   /* wordmark and headlines */
+  --font-ui:'Instrument Sans', system-ui, sans-serif;   /* everything else */
+  --kicker-track:.22em;
+
+  /* shape */
+  --r-panel:28px;
+  --r-card:18px;
+  --r-pill:999px;
+  --shadow-float:0 24px 60px rgba(31,42,36,.18);
+}
+
+/* buttons: one dark pill per view, then quiet text links */
+.acme-btn{ display:inline-flex; align-items:center; gap:14px; height:56px; padding:0 10px 0 28px;
+  border-radius:var(--r-pill); background:var(--acme-ink); color:var(--acme-paper);
+  font:500 17px/1 var(--font-ui); text-decoration:none; }
+.acme-btn .arw{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(244,240,232,.35);
+  display:grid; place-items:center; font-size:17px; }
+.acme-link{ font:500 17px/1 var(--font-ui); color:var(--acme-ink); text-decoration:none;
+  border-bottom:1px solid var(--acme-line); padding-bottom:4px; }
+.acme-kicker{ font:600 13px/1 var(--font-ui); letter-spacing:var(--kicker-track); text-transform:uppercase; color:var(--acme-moss); }
