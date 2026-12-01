@@ -1,0 +1,5 @@
+node_modules/
+inspo/
+.sheet-tmp*.html
+.pinspo.lock
+*.tmp

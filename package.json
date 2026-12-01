@@ -1,0 +1,14 @@
+{
+  "name": "pinspo",
+  "version": "0.1.0",
+  "description": "Collect Pinterest and Mobbin design references into numbered job folders for design work.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Jay Townley",
+  "repository": { "type": "git", "url": "https://github.com/jtownleyghub/pinspo" },
+  "bin": { "pinspo": "bin/pinspo.js" },
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test \"test/**/*.test.js\"" },
+  "dependencies": { "playwright": "1.65.1" }
+}
